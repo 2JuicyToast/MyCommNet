@@ -18,17 +18,21 @@ create table if not exists public.user_goals (
 
 alter table public.user_goals enable row level security;
 
-create policy if not exists "Users can view their own goals"
+drop policy if exists "Users can view their own goals" on public.user_goals;
+create policy "Users can view their own goals"
   on public.user_goals for select using (auth.uid() = user_id);
 
-create policy if not exists "Users can insert their own goals"
+drop policy if exists "Users can insert their own goals" on public.user_goals;
+create policy "Users can insert their own goals"
   on public.user_goals for insert with check (auth.uid() = user_id);
 
-create policy if not exists "Users can update their own goals"
+drop policy if exists "Users can update their own goals" on public.user_goals;
+create policy "Users can update their own goals"
   on public.user_goals for update using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
 
-create policy if not exists "Users can delete their own goals"
+drop policy if exists "Users can delete their own goals" on public.user_goals;
+create policy "Users can delete their own goals"
   on public.user_goals for delete using (auth.uid() = user_id);
 
 create index if not exists user_goals_user_status_idx

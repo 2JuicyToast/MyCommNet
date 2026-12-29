@@ -23,5 +23,13 @@ export default defineConfig({
     port,
     strictPort: true,
     allowedHosts: true,
+    proxy: {
+      "/supabase": {
+        target: process.env.LOCAL_SUPABASE_URL || "http://127.0.0.1:54321",
+        changeOrigin: true,
+        ws: true,
+        rewrite: (path) => path.replace(/^\/supabase/, ""),
+      },
+    },
   },
 });

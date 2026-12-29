@@ -1,5 +1,6 @@
 -- Update shared_profiles view to use stable identifier for profiles without explicit username
-create or replace view public.shared_profiles
+drop view if exists public.shared_profiles;
+create view public.shared_profiles
 with (security_invoker = true) as
 select
   id,
