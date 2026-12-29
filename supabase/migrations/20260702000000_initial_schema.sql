@@ -14,13 +14,16 @@ create table if not exists public.profiles (
 
 alter table public.profiles enable row level security;
 
-create policy if not exists "Users can view their own profile"
+drop policy if exists "Users can view their own profile" on public.profiles;
+create policy "Users can view their own profile"
   on public.profiles for select using (auth.uid() = id);
 
-create policy if not exists "Users can update their own profile"
+drop policy if exists "Users can update their own profile" on public.profiles;
+create policy "Users can update their own profile"
   on public.profiles for update using (auth.uid() = id);
 
-create policy if not exists "Users can insert their own profile"
+drop policy if exists "Users can insert their own profile" on public.profiles;
+create policy "Users can insert their own profile"
   on public.profiles for insert with check (auth.uid() = id);
 
 -- ── User preferences ──────────────────────────────────────────────────────────
@@ -47,13 +50,16 @@ create table if not exists public.user_preferences (
 
 alter table public.user_preferences enable row level security;
 
-create policy if not exists "Users can view their own preferences"
+drop policy if exists "Users can view their own preferences" on public.user_preferences;
+create policy "Users can view their own preferences"
   on public.user_preferences for select using (auth.uid() = user_id);
 
-create policy if not exists "Users can insert their own preferences"
+drop policy if exists "Users can insert their own preferences" on public.user_preferences;
+create policy "Users can insert their own preferences"
   on public.user_preferences for insert with check (auth.uid() = user_id);
 
-create policy if not exists "Users can update their own preferences"
+drop policy if exists "Users can update their own preferences" on public.user_preferences;
+create policy "Users can update their own preferences"
   on public.user_preferences for update using (auth.uid() = user_id);
 
 -- ── User tags ─────────────────────────────────────────────────────────────────
@@ -67,13 +73,16 @@ create table if not exists public.user_tags (
 
 alter table public.user_tags enable row level security;
 
-create policy if not exists "Users can view their own tags"
+drop policy if exists "Users can view their own tags" on public.user_tags;
+create policy "Users can view their own tags"
   on public.user_tags for select using (auth.uid() = user_id);
 
-create policy if not exists "Users can insert their own tags"
+drop policy if exists "Users can insert their own tags" on public.user_tags;
+create policy "Users can insert their own tags"
   on public.user_tags for insert with check (auth.uid() = user_id);
 
-create policy if not exists "Users can delete their own tags"
+drop policy if exists "Users can delete their own tags" on public.user_tags;
+create policy "Users can delete their own tags"
   on public.user_tags for delete using (auth.uid() = user_id);
 
 -- ── Auto-create profile on signup ─────────────────────────────────────────────
