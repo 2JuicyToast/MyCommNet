@@ -88,6 +88,15 @@ function SharedProfilePage() {
         let resolvedProfile: SharedProfile | null = viewData ? (viewData as SharedProfile) : null;
         let resolvedId: string | null = viewData?.id ?? null;
 
+        if (resolvedProfile && user && !resolvedId) {
+          const { data: idRow } = await supabase
+            .from("profiles")
+            .select("id")
+            .ilike("username", cleanUsername)
+            .maybeSingle();
+          resolvedId = idRow?.id ?? null;
+        }
+
         // 2. Fallback for authenticated user looking up their own profile or target
         if (!resolvedProfile && user) {
           const userFallbackUsername = `user${user.id.replace(/-/g, "").slice(0, 8)}`.toLowerCase();

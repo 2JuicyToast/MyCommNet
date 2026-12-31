@@ -134,8 +134,8 @@ function LoginPage() {
     if (err) { setUsernameErr(err); setUsernameTaken(false); return; }
     setUsernameChecking(true);
     const { data } = await supabase
-      .from("profiles")
-      .select("id")
+      .from("shared_profiles")
+      .select("username")
       .eq("username", u)
       .maybeSingle();
     setUsernameChecking(false);
