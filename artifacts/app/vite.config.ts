@@ -9,6 +9,26 @@ const basePath = process.env.VITE_BASE_PATH || "/";
 
 export default defineConfig({
   base: basePath,
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return;
+
+          if (id.includes("/jspdf/")) return "pdf";
+          if (id.includes("/html2canvas/")) return "pdf-render";
+          if (id.includes("/dompurify/")) return "pdf-sanitizer";
+          if (id.includes("/leaflet/")) return "map";
+          if (id.includes("/recharts/") || id.includes("/d3-")) return "charts";
+          if (id.includes("/@supabase/")) return "supabase";
+          if (id.includes("/@tanstack/")) return "tanstack";
+          if (id.includes("/@radix-ui/")) return "ui";
+          if (id.includes("/react/") || id.includes("/react-dom/") || id.includes("/scheduler/"))
+            return "react";
+        },
+      },
+    },
+  },
   plugins: [
     TanStackRouterVite({
       routesDirectory: "./src/routes",

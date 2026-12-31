@@ -47,7 +47,6 @@ import {
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useAuth } from "@/hooks/useAuth";
-import jsPDF from "jspdf";
 import QRCode from "qrcode";
 
 export const Route = createFileRoute("/profile")({
@@ -1770,6 +1769,7 @@ function ProfilePage() {
     if (passPdfUrl) URL.revokeObjectURL(passPdfUrl);
     setPassPdfUrl(null);
     try {
+      const { default: jsPDF } = await import("jspdf");
       // High-resolution dark-background white-module QR code for PDF
       const pdfQrDataUrl = await QRCode.toDataURL(passProfileUrl, {
         errorCorrectionLevel: "H",
