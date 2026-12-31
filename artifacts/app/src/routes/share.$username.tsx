@@ -64,31 +64,17 @@ function SharedProfilePage() {
       setLoading(true);
       setNotFound(false);
       try {
-        let viewData: any = null;
-
-        // 1. Try querying shared_profiles view with id included
-        const queryWithId = await supabase
+        // 1. Query the seven public columns from shared_profiles
+        const { data: viewData } = await supabase
           .from("shared_profiles")
-          .select("id, username, full_name, bio, avatar_url, headline, pass_intro, skills")
+          .select("username, full_name, bio, avatar_url, headline, pass_intro, skills")
           .ilike("username", cleanUsername)
           .maybeSingle();
 
-        if (queryWithId.error && queryWithId.error.message.includes("id does not exist")) {
-          // If view does not have id column yet, query without it
-          const queryWithoutId = await supabase
-            .from("shared_profiles")
-            .select("username, full_name, bio, avatar_url, headline, pass_intro, skills")
-            .ilike("username", cleanUsername)
-            .maybeSingle();
-          viewData = queryWithoutId.data;
-        } else {
-          viewData = queryWithId.data;
-        }
-
         let resolvedProfile: SharedProfile | null = viewData ? (viewData as SharedProfile) : null;
-        let resolvedId: string | null = viewData?.id ?? null;
+        let resolvedId: string | null = null;
 
-        if (resolvedProfile && user && !resolvedId) {
+        if (resolvedProfile && user) {
           const { data: idRow } = await supabase
             .from("profiles")
             .select("id")
