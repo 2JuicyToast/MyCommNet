@@ -109,9 +109,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { data, error } = await supabase.functions.invoke("username-login", {
       body: { username: value, password },
     });
-    if (error) return { error: new Error("Could not sign in. Check your username and password.") };
+    if (error) {
+      const status = (error as { context?: { status?: number } })?.context?.status;
+      if (status === 429) {
+        return { error: new Error("Too many sign-in attempts. Please wait a moment and try again.") };
+      }
+      return { error: new Error("Could not sign in. Check your username and password.") };
+    }
 
-    const { error: sessionError } = await supabase.auth.setSession(data);
+    if (
+      !data ||
+      typeof data.access_token !== "string" ||
+      !data.access_token ||
+      typeof data.refresh_token !== "string" ||
+      !data.refresh_token
+    ) {
+      return { error: new Error("Could not sign in. Check your username and password.") };
+    }
+
+    const { error: sessionError } = await supabase.auth.setSession({
+      access_token: data.access_token,
+      refresh_token: data.refresh_token,
+    });
     return { error: sessionError };
   }
 
