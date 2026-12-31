@@ -97,9 +97,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return { error, session: data.session };
   }
 
-  async function signIn(email: string, password: string) {
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    return { error };
+  async function signIn(identifier: string, password: string) {
+    const value = identifier.trim();
+
+    // "name@example.com" is an email; "name" or "@name" is a username.
+    if (value.indexOf("@") > 0) {
+      const { error } = await supabase.auth.signInWithPassword({ email: value, password });
+      return { error };
+    }
+
+    const { data, error } = await supabase.functions.invoke("username-login", {
+      body: { username: value, password },
+    });
+    if (error) return { error: new Error("Could not sign in. Check your username and password.") };
+
+    const { error: sessionError } = await supabase.auth.setSession(data);
+    return { error: sessionError };
   }
 
   async function signOut() {

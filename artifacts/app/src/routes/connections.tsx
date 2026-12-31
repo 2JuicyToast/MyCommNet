@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, useMemo } from "react";
 import { AppShell, PageHeader } from "@/components/AppShell";
 import { useAuth } from "@/hooks/useAuth";
+import { FindPeople } from "@/components/FindPeople";
 import { supabase } from "@/lib/supabase";
 import {
   Users,
@@ -175,6 +176,8 @@ function ConnectionsPage() {
           </div>
         ) : (
           <>
+            <FindPeople userId={user.id} onChanged={() => void loadConnections()} />
+
             {/* Search and Counts Header */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-2xl border border-border/60 bg-surface p-4">
               <div className="flex items-center gap-2">
@@ -191,7 +194,7 @@ function ConnectionsPage() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search by name, headline, or @username…"
+                  placeholder="Filter your connections…"
                   className="h-9 w-full rounded-xl border border-border bg-surface-2 pl-9 pr-3 text-xs text-foreground outline-none focus:border-brand-teal transition-colors"
                 />
               </div>

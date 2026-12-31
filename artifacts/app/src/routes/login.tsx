@@ -455,7 +455,7 @@ function LoginPage() {
                     className="block text-xs uppercase tracking-widest mb-1.5"
                     style={{ color: emailFocused ? "#4fdbc8" : "#cbc3d7", transition: "color 0.2s", ...mono }}
                   >
-                    Email {tab === "login" ? "Address" : ""}
+                    {tab === "login" ? "Email or username" : "Email"}
                   </label>
                   <div className="relative">
                     <Mail
@@ -463,13 +463,14 @@ function LoginPage() {
                       style={{ color: emailFocused ? "#4fdbc8" : "#958ea0" }}
                     />
                     <input
-                      type="email"
+                      type={tab === "login" ? "text" : "email"}
+                      autoComplete={tab === "login" ? "username" : "email"}
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       onFocus={() => setEmailFocused(true)}
                       onBlur={() => setEmailFocused(false)}
-                      placeholder="name@example.com"
+                      placeholder={tab === "login" ? "name@example.com or username" : "name@example.com"}
                       className="w-full h-11 pl-12 pr-4 rounded-lg text-sm"
                       style={{ ...inputBase, ...(emailFocused ? inputFocus : {}) }}
                     />
